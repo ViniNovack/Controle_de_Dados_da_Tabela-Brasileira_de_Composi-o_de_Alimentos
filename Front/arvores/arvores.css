@@ -1,0 +1,237 @@
+/* ============================================================================
+   ESTILOS DA PAGINA DE ARVORES BINARIAS (arvores/arvores.css)
+   ============================================================================ */
+
+.page-subtitle code {
+  background: #f3e8ff;
+  color: #6d28d9;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mode-tab {
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-warm);
+  background: var(--bg-surface);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mode-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--citrus-orange);
+}
+
+.mode-tab.active {
+  background: linear-gradient(135deg, #fff1df, #dcfce7);
+  border-color: var(--citrus-orange);
+  box-shadow: var(--shadow-hover);
+}
+
+.tab-op {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: #ffedd5;
+  color: #c2410c;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.mode-tab strong {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--acai-ink);
+}
+
+.mode-tab small {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--acai-muted);
+}
+
+.controls-card {
+  margin-bottom: 20px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1.3fr auto auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.range-inputs {
+  display: grid;
+  grid-template-columns: 150px 150px;
+  gap: 12px;
+}
+
+.range-inputs.hidden {
+  display: none;
+}
+
+.info-banner {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #fef9c3;
+  border: 1.5px solid #fde047;
+  color: #854d0e;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.info-banner.hidden {
+  display: none;
+}
+
+/* Telemetria e Mapa SVG */
+.telemetry-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.telemetry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.telemetry-head h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat-box {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #fffaf3;
+  border: 2px solid var(--border-warm);
+}
+
+.stat-box span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--acai-muted);
+}
+
+.stat-box strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 900;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+}
+
+.svg-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--acai-muted);
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-match { background: #16a34a; }
+.dot-visit { background: #f59e0b; }
+.dot-prune { background: #cbd5e1; }
+
+.svg-tree-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #fffdf9, #fff5e8);
+  border: 1.5px solid var(--border-warm);
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+}
+
+.svg-tree-wrap svg {
+  width: 100%;
+  min-width: 520px;
+  height: 230px;
+  display: block;
+}
+
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.results-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.results-sub {
+  margin: 4px 0 0;
+  color: var(--acai-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  .mode-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .controls-grid,
+  .telemetry-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .mode-tabs,
+  .range-inputs {
+    grid-template-columns: 1fr;
+  }
+}

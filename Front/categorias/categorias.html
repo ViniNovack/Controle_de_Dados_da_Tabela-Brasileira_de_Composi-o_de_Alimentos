@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias &amp; Lista • TACO NutriData</title>
+  <link rel="stylesheet" href="../shared/css/global.css">
+  <link rel="stylesheet" href="categorias.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">🥗 Opções 1 e 2 • Listas Ligadas Ordenadas</span>
+        <h1 class="page-title">Categorias &amp; Alimentos em Ordem Alfabética</h1>
+        <p class="page-subtitle">
+          Percorra a lista encadeada <code>CategoriaNo</code> (Opção 1) e explore os alimentos da sublista
+          <code>AlimentoNo</code> em ordem alfabética (Opção 2).
+        </p>
+      </div>
+      <div class="header-actions">
+        <a id="link-ir-arvore" class="btn btn-green" href="../arvores/arvores.html">🌳 Ver na Árvore Binária</a>
+      </div>
+    </div>
+
+    <div class="cat-layout">
+      <!-- Painel Esquerdo: Opção 1 - Lista de Categorias -->
+      <aside class="card cat-sidebar">
+        <div class="sidebar-head">
+          <div>
+            <span class="mini-badge">Opção 1</span>
+            <h2>Categorias (<span id="total-categorias-label">0</span>)</h2>
+          </div>
+        </div>
+        <div id="lista-categorias" class="cat-list"></div>
+      </aside>
+
+      <!-- Painel Direito: Opção 2 - Alimentos da Categoria Selecionada -->
+      <section class="card cat-main">
+        <div class="main-toolbar">
+          <div class="selected-cat-title">
+            <span id="cat-icone-atual" class="selected-cat-emoji">🍽️</span>
+            <div>
+              <span class="mini-badge mini-green">Opção 2 • Ordem Alfabética</span>
+              <h2 id="cat-nome-atual">Selecione uma categoria</h2>
+            </div>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="field-group">
+              <label class="field-label" for="select-categoria">Trocar categoria</label>
+              <select id="select-categoria" class="select"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filtro-alimento-texto">Filtrar na categoria</label>
+              <input id="filtro-alimento-texto" class="input" type="search" placeholder="Nome ou código...">
+            </div>
+          </div>
+        </div>
+
+        <div id="resumo-categoria" class="cat-summary-bar"></div>
+
+        <div class="table-wrap">
+          <table class="food-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>COD</th>
+                <th>Descrição do Alimento</th>
+                <th>Energia (Kcal)</th>
+                <th>Proteína (g)</th>
+                <th>Ficha</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-alimentos-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Ficha Nutricional -->
+  <div id="modal-ficha" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="ficha-categoria-pill" class="status-pill"></span>
+        <button id="fechar-modal-ficha" class="btn btn-soft" type="button">✕ Fechar</button>
+      </div>
+      <h2 id="ficha-titulo" class="ficha-title"></h2>
+      <p class="ficha-code">Código na Tabela TACO: <strong id="ficha-codigo"></strong></p>
+
+      <div class="ficha-metrics">
+        <div class="ficha-metric-box energy">
+          <span>🔥 Energia</span>
+          <strong id="ficha-energia"></strong>
+        </div>
+        <div class="ficha-metric-box protein">
+          <span>💪 Proteína</span>
+          <strong id="ficha-proteina"></strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <a id="ficha-ir-arvore" class="btn btn-green" href="../arvores/arvores.html">🌳 Consultar nas Árvores</a>
+        <a id="ficha-ir-gerenciar" class="btn btn-berry" href="../gerenciar/gerenciar.html#opcao-8">🗑️ Gerenciar / Remover</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../shared/js/taco-fallback.js"></script>
+  <script src="../shared/js/taco-engine.js"></script>
+  <script src="../shared/js/ui-shell.js"></script>
+  <script src="categorias.js"></script>
+</body>
+</html>

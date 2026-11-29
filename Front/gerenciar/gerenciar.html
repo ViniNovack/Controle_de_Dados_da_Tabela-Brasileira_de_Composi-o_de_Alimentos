@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar &amp; Salvar • TACO NutriData</title>
+  <link rel="stylesheet" href="../shared/css/global.css">
+  <link rel="stylesheet" href="gerenciar.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">⚙️ Opções 7, 8 e 9 • Remoções, Reconstrução de ABBs e dados.bin</span>
+        <h1 class="page-title">Gerenciamento &amp; Persistência Binária</h1>
+        <p class="page-subtitle">
+          Remova categorias inteiras (Opção 7), remova alimentos específicos reconstruindo as árvores binárias (Opção 8)
+          e gere o arquivo <code>dados.bin</code> atualizado no formato exato da <code>struct Alimento</code> em C (Opção 9).
+        </p>
+      </div>
+    </div>
+
+    <div class="manage-grid">
+      <!-- OPCAO 7: REMOVER CATEGORIA -->
+      <section id="opcao-7" class="card manage-card">
+        <span class="op-pill pill-berry">Opção 7 • Remover Categoria</span>
+        <h2>🗑️ Excluir Categoria Completa</h2>
+        <p class="card-desc">
+          Remove o nó da categoria em <code>CategoriaNo</code> e libera todos os alimentos e árvores binárias associados.
+        </p>
+
+        <div class="field-group">
+          <label class="field-label" for="rem-cat-select">Escolha a categoria</label>
+          <select id="rem-cat-select" class="select"></select>
+        </div>
+
+        <div id="rem-cat-preview" class="warning-box"></div>
+
+        <button id="btn-remover-categoria" class="btn btn-berry" type="button">
+          🗑️ Remover Categoria Selecionada
+        </button>
+      </section>
+
+      <!-- OPCAO 9: PERSISTENCIA E ENCERRAMENTO -->
+      <section id="opcao-9" class="card manage-card">
+        <span class="op-pill pill-gold">Opção 9 • Encerrar &amp; Persistir</span>
+        <h2>💾 Estado da Sessão &amp; <code>dados.bin</code></h2>
+        <p class="card-desc">
+          Gera a versão binária atualizada de <code>dados.bin</code> (116 bytes por registro) caso existam modificações.
+        </p>
+
+        <div id="sessao-status-box" class="session-box"></div>
+
+        <div class="persist-actions">
+          <button id="btn-encerrar-salvar" class="btn btn-primary" type="button">
+            💾 Encerrar &amp; Gerar dados.bin
+          </button>
+          <button id="btn-exportar-csv" class="btn btn-green" type="button">
+            📄 Exportar CSV Atualizado
+          </button>
+          <button id="btn-restaurar-original" class="btn btn-soft" type="button">
+            🔄 Restaurar Base Original
+          </button>
+        </div>
+
+        <div class="upload-box">
+          <label class="field-label" for="input-importar-arquivo">Importar arquivo local (<code>dados.bin</code> ou <code>alimentos.csv</code>)</label>
+          <input id="input-importar-arquivo" class="input" type="file" accept=".bin,.csv">
+        </div>
+      </section>
+    </div>
+
+    <!-- OPCAO 8: REMOVER ALIMENTO ESPECIFICO -->
+    <section id="opcao-8" class="card option8-card">
+      <div class="option8-head">
+        <div>
+          <span class="op-pill pill-green">Opção 8 • Remover Alimento + Reconstruir Árvores</span>
+          <h2>🥕 Remover Alimento Específico pelo Código</h2>
+          <p class="card-desc">
+            Ao remover um alimento da lista encadeada <code>AlimentoNo</code>, as árvores
+            <code>ArvoreEnergiaNo</code> e <code>ArvoreProteinaNo</code> da categoria são reconstruídas automaticamente.
+          </p>
+        </div>
+      </div>
+
+      <div class="option8-controls">
+        <div class="field-group">
+          <label class="field-label" for="rem-al-cat-select">Categoria do Alimento</label>
+          <select id="rem-al-cat-select" class="select"></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="rem-al-busca">Filtrar lista por nome</label>
+          <input id="rem-al-busca" class="input" type="search" placeholder="Ex.: arroz, frango, leite...">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="rem-al-codigo-input">Remover por Código (COD)</label>
+          <div class="code-action-row">
+            <input id="rem-al-codigo-input" class="input" type="number" min="1" placeholder="Ex.: 12">
+            <button id="btn-remover-por-codigo" class="btn btn-berry" type="button">Remover COD</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="abb-rebuild-banner" class="rebuild-banner hidden"></div>
+
+      <div class="table-wrap">
+        <table class="food-table">
+          <thead>
+            <tr>
+              <th>COD</th>
+              <th>Descrição do Alimento</th>
+              <th>Energia</th>
+              <th>Proteína</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-remover-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- HISTORICO DA SESSAO -->
+    <section class="card log-card">
+      <div class="log-head">
+        <h2>📜 Registro de Alterações da Sessão</h2>
+        <span id="log-count-pill" class="status-pill">0 alterações</span>
+      </div>
+      <div id="historico-lista" class="log-list"></div>
+    </section>
+  </main>
+
+  <!-- Modal Confirmação Opção 7 -->
+  <div id="modal-confirmar-cat" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2 style="margin-top:0">⚠️ Confirmar Remoção da Categoria</h2>
+      <p id="modal-cat-texto" style="font-weight:700; color:var(--acai-muted)"></p>
+      <div class="modal-btn-row">
+        <button id="btn-cancelar-cat" class="btn btn-soft" type="button">2 - Não (Cancelar)</button>
+        <button id="btn-confirmar-cat" class="btn btn-berry" type="button">1 - Sim (Remover)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Resumo Opção 9 -->
+  <div id="modal-opcao9" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2 style="margin-top:0">🏁 Opção 9 • Encerramento da Sessão</h2>
+      <div id="modal-opcao9-conteudo" class="opcao9-summary"></div>
+      <div class="modal-btn-row">
+        <button id="btn-fechar-opcao9" class="btn btn-soft" type="button">Continuar no Painel</button>
+        <button id="btn-baixar-bin-modal" class="btn btn-primary" type="button">⬇️ Baixar dados.bin</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../shared/js/taco-fallback.js"></script>
+  <script src="../shared/js/taco-engine.js"></script>
+  <script src="../shared/js/ui-shell.js"></script>
+  <script src="gerenciar.js"></script>
+</body>
+</html>

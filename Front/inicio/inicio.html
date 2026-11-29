@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início • Tabela Brasileira de Composição de Alimentos (TACO)</title>
+  <link rel="stylesheet" href="../shared/css/global.css">
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <section class="hero-banner">
+      <div class="hero-content">
+        <span class="hero-tag">🥗 Nutrição &amp; Estruturas de Dados em C</span>
+        <h1>Tabela Brasileira de Composição de Alimentos</h1>
+        <p>
+          Explore categorias, consulte alimentos ordenados alfabeticamente, execute buscas por energia e proteína
+          com <strong>Árvores Binárias de Busca (ABB)</strong> e gerencie o arquivo <code>dados.bin</code> em uma interface visual viva.
+        </p>
+
+        <div class="hero-search-wrap">
+          <input
+            id="busca-global-input"
+            class="input hero-search-input"
+            type="search"
+            placeholder="Buscar alimento em toda a tabela (ex.: arroz, abacate, salmão, ovo...)"
+            autocomplete="off"
+          >
+          <a class="btn btn-green" href="../arvores/arvores.html">🌳 Explorar Árvores</a>
+        </div>
+
+        <div id="busca-global-resultados" class="quick-results hidden"></div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="food-orbit">
+          <span class="orbit-center">🥗</span>
+          <span class="orbit-item oi-1">🍊</span>
+          <span class="orbit-item oi-2">🥑</span>
+          <span class="orbit-item oi-3">🍓</span>
+          <span class="orbit-item oi-4">🌾</span>
+          <span class="orbit-item oi-5">🐟</span>
+          <span class="orbit-item oi-6">🧀</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpi-grid" aria-label="Resumo nutricional da base"></section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="page-kicker">⚡ Menu Principal (P2)</span>
+          <h2>Todas as 9 Operações do Sistema</h2>
+        </div>
+        <a class="btn btn-soft" href="../gerenciar/gerenciar.html">💾 Exportar dados.bin</a>
+      </div>
+
+      <div class="ops-grid">
+        <a class="op-card op-orange" href="../categorias/categorias.html?modo=categorias">
+          <span class="op-num">Opção 1</span>
+          <h3>Listar Todas as Categorias</h3>
+          <p>Percorre a lista ligada <code>CategoriaNo</code> na ordem alfabética oficial.</p>
+        </a>
+
+        <a class="op-card op-green" href="../categorias/categorias.html?modo=alimentos">
+          <span class="op-num">Opção 2</span>
+          <h3>Alimentos por Categoria</h3>
+          <p>Lista alimentos em ordem alfabética a partir de <code>AlimentoNo</code>.</p>
+        </a>
+
+        <a class="op-card op-gold" href="../arvores/arvores.html?modo=3">
+          <span class="op-num">Opção 3</span>
+          <h3>Energia Decrescente (ABB)</h3>
+          <p>Percurso Direita → Raiz → Esquerda na <code>ArvoreEnergiaNo</code>.</p>
+        </a>
+
+        <a class="op-card op-berry" href="../arvores/arvores.html?modo=4">
+          <span class="op-num">Opção 4</span>
+          <h3>Proteína Decrescente (ABB)</h3>
+          <p>Percurso Direita → Raiz → Esquerda na <code>ArvoreProteinaNo</code>.</p>
+        </a>
+
+        <a class="op-card op-orange" href="../arvores/arvores.html?modo=5">
+          <span class="op-num">Opção 5</span>
+          <h3>Faixa de Energia [Min, Max]</h3>
+          <p>Busca em intervalo com poda de subárvores na ABB de Kcal.</p>
+        </a>
+
+        <a class="op-card op-berry" href="../arvores/arvores.html?modo=6">
+          <span class="op-num">Opção 6</span>
+          <h3>Faixa de Proteína [Min, Max]</h3>
+          <p>Busca em intervalo com poda de subárvores na ABB de gramas.</p>
+        </a>
+
+        <a class="op-card op-cyan" href="../gerenciar/gerenciar.html#opcao-7">
+          <span class="op-num">Opção 7</span>
+          <h3>Remover Categoria</h3>
+          <p>Exclui uma categoria inteira e libera seus alimentos e árvores.</p>
+        </a>
+
+        <a class="op-card op-green" href="../gerenciar/gerenciar.html#opcao-8">
+          <span class="op-num">Opção 8</span>
+          <h3>Remover Alimento</h3>
+          <p>Remove pelo código e reconstrói as duas árvores binárias da categoria.</p>
+        </a>
+
+        <a class="op-card op-gold" href="../gerenciar/gerenciar.html#opcao-9">
+          <span class="op-num">Opção 9</span>
+          <h3>Encerrar &amp; Salvar dados.bin</h3>
+          <p>Gera a versão binária atualizada caso existam modificações na sessão.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="page-kicker">🍍 Grupos Alimentares</span>
+          <h2>Mosaico de Categorias Ativas</h2>
+        </div>
+        <a class="btn btn-primary" href="../categorias/categorias.html">Ver Lista Completa →</a>
+      </div>
+      <div id="categorias-mosaico" class="mosaic-grid"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../shared/js/taco-fallback.js"></script>
+  <script src="../shared/js/taco-engine.js"></script>
+  <script src="../shared/js/ui-shell.js"></script>
+  <script src="inicio.js"></script>
+</body>
+</html>

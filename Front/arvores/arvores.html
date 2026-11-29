@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Árvores Binárias • TACO NutriData</title>
+  <link rel="stylesheet" href="../shared/css/global.css">
+  <link rel="stylesheet" href="arvores.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">🌳 Opções 3, 4, 5 e 6 • Árvores Binárias de Busca (ABB)</span>
+        <h1 class="page-title">Consultas &amp; Poda por Árvore Binária</h1>
+        <p class="page-subtitle">
+          Execute percursos decrescentes (Direita → Raiz → Esquerda) e buscas por intervalo com poda de subárvores
+          nas estruturas <code>ArvoreEnergiaNo</code> e <code>ArvoreProteinaNo</code>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Seletor das 4 Operações em Árvore -->
+    <section class="mode-tabs" role="tablist" aria-label="Modos de consulta em árvore">
+      <button class="mode-tab" data-modo="3" type="button">
+        <span class="tab-op">Opção 3</span>
+        <strong>🔥 Energia Decrescente</strong>
+        <small>Percurso na ABB de Kcal</small>
+      </button>
+      <button class="mode-tab" data-modo="4" type="button">
+        <span class="tab-op">Opção 4</span>
+        <strong>💪 Proteína Decrescente</strong>
+        <small>Percurso na ABB de gramas</small>
+      </button>
+      <button class="mode-tab" data-modo="5" type="button">
+        <span class="tab-op">Opção 5</span>
+        <strong>🎯 Faixa de Energia [Min, Max]</strong>
+        <small>Busca com poda de ramos (Kcal)</small>
+      </button>
+      <button class="mode-tab" data-modo="6" type="button">
+        <span class="tab-op">Opção 6</span>
+        <strong>🎯 Faixa de Proteína [Min, Max]</strong>
+        <small>Busca com poda de ramos (g)</small>
+      </button>
+    </section>
+
+    <!-- Painel de Parâmetros -->
+    <section class="card controls-card">
+      <div class="controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="arvore-categoria">Categoria de Alimentos</label>
+          <select id="arvore-categoria" class="select"></select>
+        </div>
+
+        <div id="faixa-inputs" class="range-inputs hidden">
+          <div class="field-group">
+            <label class="field-label" id="label-min" for="input-min">Valor Mínimo</label>
+            <input id="input-min" class="input" type="number" step="0.1" value="100">
+          </div>
+          <div class="field-group">
+            <label class="field-label" id="label-max" for="input-max">Valor Máximo</label>
+            <input id="input-max" class="input" type="number" step="0.1" value="350">
+          </div>
+        </div>
+
+        <div class="field-group action-col">
+          <span class="field-label">&nbsp;</span>
+          <button id="btn-executar-arvore" class="btn btn-primary" type="button">⚡ Executar Consulta na ABB</button>
+        </div>
+      </div>
+
+      <div id="aviso-ajuste" class="info-banner hidden"></div>
+    </section>
+
+    <!-- Telemetria da ABB + Visualização -->
+    <section class="telemetry-layout">
+      <div class="card telemetry-card">
+        <div class="telemetry-head">
+          <h2>📊 Telemetria da Árvore Binária</h2>
+          <span id="badge-tipo-arvore" class="status-pill is-clean">ArvoreEnergiaNo</span>
+        </div>
+        <div id="telemetry-stats" class="stats-grid"></div>
+      </div>
+
+      <div class="card svg-card">
+        <div class="telemetry-head">
+          <h2>🌿 Mapa da ABB (Top 4 Níveis)</h2>
+          <div class="svg-legend">
+            <span class="leg-item"><i class="dot dot-match"></i> Encontrado</span>
+            <span class="leg-item"><i class="dot dot-visit"></i> Visitado</span>
+            <span class="leg-item"><i class="dot dot-prune"></i> Podado</span>
+          </div>
+        </div>
+        <div id="svg-tree-wrap" class="svg-tree-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Tabela de Resultados -->
+    <section class="card results-card">
+      <div class="results-head">
+        <div>
+          <h2 id="resultados-titulo">Resultados da Consulta</h2>
+          <p id="resultados-subtitulo" class="results-sub"></p>
+        </div>
+        <span id="resultados-total-pill" class="status-pill is-clean">0 itens</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="food-table">
+          <thead>
+            <tr id="tabela-arvore-head"></tr>
+          </thead>
+          <tbody id="tabela-arvore-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../shared/js/taco-fallback.js"></script>
+  <script src="../shared/js/taco-engine.js"></script>
+  <script src="../shared/js/ui-shell.js"></script>
+  <script src="arvores.js"></script>
+</body>
+</html>
