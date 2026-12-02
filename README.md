@@ -7,7 +7,11 @@
 </p>
 
 <p align="center">
-  <a href="readme/V%C3%ADdeo%20de%20tabela%20de%20alimentacao.mp4">▶️ <b>Assista à demonstração do projeto</b></a>
+  <a href="https://youtu.be/lNDtr2OM9dA">
+    <img src="https://img.youtube.com/vi/lNDtr2OM9dA/maxresdefault.jpg" alt="Assista à demonstração do TACO NutriData no YouTube" width="70%"/>
+  </a>
+  <br/>
+  <a href="https://youtu.be/lNDtr2OM9dA">▶️ <b>Assista à demonstração do projeto</b></a>
 </p>
 
 Um sistema que transforma a **Tabela Brasileira de Composição de Alimentos (TACO)** em uma base consultável e viva, com **listas encadeadas e árvores binárias de busca escritas em C** no núcleo e uma **interface web** que permite explorar cada estrutura e cada algoritmo de forma visual. Foram 597 alimentos, 15 categorias, 9 operações e um arquivo binário próprio para guardar tudo.
