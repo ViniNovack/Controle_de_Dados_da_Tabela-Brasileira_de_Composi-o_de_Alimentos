@@ -2,9 +2,15 @@
 
 > *"Dados bem organizados alimentam boas decisões."*
 
-Um sistema que transforma a **Tabela Brasileira de Composição de Alimentos (TACO)** em uma base consultável e viva, com **listas encadeadas e árvores binárias de busca escritas em C** no núcleo e uma **interface web** que permite explorar cada estrutura e cada algoritmo de forma visual. Foram 597 alimentos, 15 categorias, 9 operações e um arquivo binário próprio para guardar tudo.
+<p align="center">
+  <img src="readme/Infogr%C3%A1fico%20TACO%20de%20Nutri%C3%A7%C3%A3o%20e%20Dados.png" alt="TACO • Controle de Dados da Tabela Brasileira de Composição de Alimentos" width="100%"/>
+</p>
 
-![Página inicial do TACO NutriData](docs/pagina_inicial.png)
+<p align="center">
+  <a href="readme/V%C3%ADdeo%20de%20tabela%20de%20alimentacao.mp4">▶️ <b>Assista à demonstração do projeto</b></a>
+</p>
+
+Um sistema que transforma a **Tabela Brasileira de Composição de Alimentos (TACO)** em uma base consultável e viva, com **listas encadeadas e árvores binárias de busca escritas em C** no núcleo e uma **interface web** que permite explorar cada estrutura e cada algoritmo de forma visual. Foram 597 alimentos, 15 categorias, 9 operações e um arquivo binário próprio para guardar tudo.
 
 ---
 
