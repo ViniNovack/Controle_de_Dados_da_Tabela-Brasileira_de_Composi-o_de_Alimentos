@@ -3,12 +3,8 @@
 > *"Dados bem organizados alimentam boas decisões."*
 
 <p align="center">
-  <img src="readme/Infogr%C3%A1fico%20TACO%20de%20Nutri%C3%A7%C3%A3o%20e%20Dados.png" alt="TACO • Controle de Dados da Tabela Brasileira de Composição de Alimentos" width="100%"/>
-</p>
-
-<p align="center">
   <a href="https://youtu.be/lNDtr2OM9dA">
-    <img src="https://img.youtube.com/vi/lNDtr2OM9dA/maxresdefault.jpg" alt="Assista à demonstração do TACO NutriData no YouTube" width="70%"/>
+    <img src="https://img.youtube.com/vi/lNDtr2OM9dA/maxresdefault.jpg" alt="Assista à demonstração do TACO NutriData no YouTube" width="100%"/>
   </a>
   <br/>
   <a href="https://youtu.be/lNDtr2OM9dA">▶️ <b>Assista à demonstração do projeto</b></a>
